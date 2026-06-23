@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Temple des Tables</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   LE TEMPLE DES TABLES — Feuille de style
+   Univers : temple grec antique, or chaud, lumière de torche
+   ============================================================ */
+
+:root{
+  /* === Configuration : URL de base des images GitHub === */
+  --gh: "https://raw.githubusercontent.com/thejoyfulclassroom9/TempledesTables/main/";
+
+  /* Palette tirée des assets IA */
+  --or-vif:#f5c041;
+  --or-chaud:#d99a2b;
+  --or-profond:#9c6618;
+  --pierre-claire:#e8d6a8;
+  --pierre:#c9a86a;
+  --pierre-ombre:#7a5c2e;
+  --nuit:#1a1208;
+  --nuit-profonde:#0d0904;
+  --braise:#ff7a18;
+  --vert-succes:#46d36b;
+  --vert-lueur:#7bffa0;
+  --rouge-erreur:#e8392f;
+  --rouge-lueur:#ff6b5e;
+  --parchemin:#f0e2c0;
+  --texte-or:#ffe6a8;
+
+  --ombre-douce:0 4px 14px rgba(0,0,0,.45);
+  --ombre-forte:0 10px 40px rgba(0,0,0,.6);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+
+html,body{height:100%;}
+
+body{
+  font-family:'Spectral',Georgia,serif;
+  color:var(--texte-or);
+  background:var(--nuit-profonde);
+  overflow-x:hidden;
+  position:relative;
+  min-height:100vh;
+}
+
+/* Arrière-plan temple, fixé et assombri pour la lisibilité */
+#fond{
+  position:fixed;inset:0;z-index:-2;
+  background-image:url("https://raw.githubusercontent.com/thejoyfulclassroom9/TempledesTables/main/Temple%20de%20la%20M%C3%A9moire%20-%20Edited.png");
+  background-size:cover;background-position:center;
+  filter:saturate(1.05);
+}
+#fond::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at center, rgba(13,9,4,.35) 0%, rgba(13,9,4,.78) 100%);
+}
+
+/* Particules de braise flottantes (ambiance) */
+#braises{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}
+.braise{
+  position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;
+  background:radial-gradient(circle,var(--braise),transparent 70%);
+  opacity:0;animation:monter linear infinite;
+}
+@keyframes monter{
+  0%{transform:translateY(0) translateX(0);opacity:0;}
+  10%{opacity:.9;}
+  90%{opacity:.7;}
+  100%{transform:translateY(-105vh) translateX(var(--derive,20px));opacity:0;}
+}
+
+/* ============ Conteneur général ============ */
+.scene{
+  max-width:920px;margin:0 auto;padding:24px 16px 60px;
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+}
+
+/* ============ Logo ============ */
+.logo{
+  width:min(560px,92%);height:auto;display:block;margin:8px auto 4px;
+  filter:drop-shadow(0 6px 18px rgba(0,0,0,.6));
+}
+
+/* ============ Écrans ============ */
+.ecran{width:100%;display:none;animation:fondu .45s ease;}
+.ecran.actif{display:flex;flex-direction:column;align-items:center;}
+@keyframes fondu{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+
+/* ============ Panneaux de pierre (cartes) ============ */
+.panneau{
+  background:linear-gradient(160deg,rgba(201,168,106,.16),rgba(122,92,46,.22));
+  border:2px solid rgba(217,154,43,.5);
+  border-radius:14px;
+  box-shadow:var(--ombre-forte),inset 0 1px 0 rgba(255,230,168,.18);
+  padding:26px 24px;
+  width:100%;max-width:560px;
+  backdrop-filter:blur(3px);
+}
+
+h1,h2,h3{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.02em;color:var(--texte-or);text-shadow:0 2px 6px rgba(0,0,0,.6);}
+.titre-deco{font-family:'Cinzel Decorative',cursive;}
+
+.sous-titre{
+  text-align:center;font-style:italic;color:#e3cfa0;opacity:.92;
+  margin:2px 0 22px;font-size:1.05rem;
+}
+
+/* ============ Boutons généraux ============ */
+.btn{
+  font-family:'Cinzel',serif;font-weight:600;font-size:1.05rem;
+  color:var(--nuit-profonde);
+  background:linear-gradient(180deg,var(--or-vif),var(--or-chaud) 70%,var(--or-profond));
+  border:2px solid #fff0c8;
+  border-radius:10px;
+  padding:13px 22px;cursor:pointer;
+  box-shadow:0 4px 0 var(--or-profond),0 8px 18px rgba(0,0,0,.4);
+  transition:transform .08s,box-shadow .08s,filter .15s;
+  text-shadow:0 1px 0 rgba(255,255,255,.3);
+  width:100%;margin-top:12px;
+}
+.btn:hover{filter:brightness(1.08);}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--or-profond),0 4px 10px rgba(0,0,0,.4);}
+.btn:focus-visible{outline:3px solid var(--vert-lueur);outline-offset:3px;}
+.btn.secondaire{
+  background:linear-gradient(180deg,#5a4423,#3a2c16);color:var(--texte-or);
+  border-color:rgba(217,154,43,.6);box-shadow:0 4px 0 #241a0c,0 8px 18px rgba(0,0,0,.4);
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
+}
+.btn.secondaire:active{box-shadow:0 1px 0 #241a0c;}
+
+.btn-rangee{display:flex;gap:12px;width:100%;max-width:560px;}
+.btn-rangee .btn{flex:1;}
+
+/* ============ Écran de connexion ============ */
+label{display:block;font-family:'Cinzel',serif;font-size:.95rem;margin:14px 0 6px;color:#f0d89a;}
+select,input[type=password],input[type=text]{
+  width:100%;padding:12px 14px;font-family:'Spectral',serif;font-size:1.05rem;
+  background:rgba(20,14,6,.65);color:var(--texte-or);
+  border:2px solid rgba(217,154,43,.5);border-radius:9px;
+}
+select:focus,input:focus{outline:none;border-color:var(--or-vif);box-shadow:0 0 0 3px rgba(245,192,65,.25);}
+.msg-erreur{color:var(--rouge-lueur);text-align:center;margin-top:12px;min-height:1.2em;font-weight:600;}
+
+/* ============ Choix des modes ============ */
+.modes{display:grid;gap:14px;width:100%;max-width:560px;}
+.mode-carte{
+  display:flex;align-items:center;gap:16px;cursor:pointer;text-align:left;
+  border-radius:14px;padding:18px 20px;
+  background:linear-gradient(150deg,rgba(201,168,106,.18),rgba(122,92,46,.26));
+  border:2px solid rgba(217,154,43,.5);
+  box-shadow:var(--ombre-douce);transition:transform .12s,border-color .15s,box-shadow .15s;
+  width:100%;color:var(--texte-or);font-family:inherit;
+}
+.mode-carte:hover{transform:translateY(-3px);border-color:var(--or-vif);box-shadow:var(--ombre-forte);}
+.mode-carte:focus-visible{outline:3px solid var(--vert-lueur);outline-offset:3px;}
+.mode-icone{font-size:2.2rem;flex-shrink:0;width:48px;text-align:center;}
+.mode-carte h3{font-size:1.2rem;margin-bottom:3px;}
+.mode-carte p{font-size:.92rem;color:#e3cfa0;font-style:italic;line-height:1.35;}
+.mode-carte.ultime{border-color:var(--or-vif);
+  background:linear-gradient(150deg,rgba(245,192,65,.22),rgba(156,102,24,.3));
+  box-shadow:0 0 22px rgba(245,192,65,.25),var(--ombre-douce);}
+.badge-classe{display:inline-block;font-family:'Cinzel',serif;font-size:.68rem;
+  background:var(--or-vif);color:var(--nuit-profonde);padding:2px 8px;border-radius:20px;
+  margin-left:8px;vertical-align:middle;font-weight:700;letter-spacing:.03em;}
+
+/* ============ Écran de jeu ============ */
+.barre-haut{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:680px;margin-bottom:14px;gap:10px;}
+.info-bulle{
+  font-family:'Cinzel',serif;background:rgba(20,14,6,.7);border:2px solid rgba(217,154,43,.45);
+  border-radius:10px;padding:8px 14px;font-size:1rem;text-align:center;line-height:1.1;
+}
+.info-bulle .gros{font-size:1.5rem;font-weight:700;display:block;color:var(--or-vif);}
+.info-bulle .label{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;opacity:.8;}
+#chrono .gros{color:var(--vert-lueur);font-variant-numeric:tabular-nums;}
+
+/* Panneau de question (image de fond) */
+.panneau-question{
+  position:relative;width:100%;max-width:680px;aspect-ratio:1512/620;
+  background-image:url("https://raw.githubusercontent.com/thejoyfulclassroom9/TempledesTables/main/Panneau%20de%20question.png");
+  background-size:contain;background-repeat:no-repeat;background-position:center;
+  display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+}
+.question-texte{
+  font-family:'Cinzel',serif;font-weight:900;
+  font-size:clamp(2rem,7vw,3.6rem);color:#5a3d12;
+  text-shadow:0 2px 0 rgba(255,240,200,.5);
+  margin-top:-2%;
+}
+
+/* Combo */
+#combo{
+  position:absolute;right:6%;top:50%;transform:translateY(-50%);
+  font-family:'Cinzel Decorative',cursive;font-weight:900;
+  color:var(--braise);text-shadow:0 0 12px rgba(255,122,24,.7);
+  font-size:clamp(1rem,3.5vw,1.6rem);opacity:0;transition:opacity .2s,transform .2s;
+}
+#combo.montre{opacity:1;}
+@keyframes pop{0%{transform:translateY(-50%) scale(.6);}60%{transform:translateY(-50%) scale(1.25);}100%{transform:translateY(-50%) scale(1);}}
+#combo.pulse{animation:pop .35s ease;}
+
+/* Grille de réponses 5x7 */
+.grille{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(5px,1.2vw,11px);
+  width:100%;max-width:680px;
+}
+.tuile{
+  position:relative;aspect-ratio:1/1;cursor:pointer;border:none;background:transparent;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-weight:700;
+  font-size:clamp(.85rem,2.6vw,1.5rem);
+  color:#4a3310;
+  transition:transform .1s;
+}
+.tuile .fond-tuile{
+  position:absolute;inset:0;background-size:contain;background-repeat:no-repeat;background-position:center;
+  background-image:url("https://raw.githubusercontent.com/thejoyfulclassroom9/TempledesTables/main/Square%20Tile.png");
+  transition:opacity .12s;
+}
+.tuile .num{position:relative;z-index:2;text-shadow:0 1px 0 rgba(255,240,200,.55);pointer-events:none;margin-top:-4%;}
+.tuile:hover{transform:scale(1.05);}
+.tuile:active{transform:scale(.96);}
+.tuile:focus-visible{outline:3px solid var(--vert-lueur);outline-offset:2px;border-radius:12px;}
+.tuile.vide{visibility:hidden;pointer-events:none;}
+
+/* États visuels de tuile */
+.tuile.correct .fond-tuile{
+  background-image:url("https://raw.githubusercontent.com/thejoyfulclassroom9/TempledesTables/main/Square%20Tile%20-%20Green%20Glow.png");
+}
+.tuile.erreur .fond-tuile{
+  background-image:url("https://raw.githubusercontent.com/thejoyfulclassroom9/TempledesTables/main/Square%20Tile%20-%20Red%20Glow.png");
+}
+.tuile.correct{animation:secousse-bonne .4s ease;}
+.tuile.erreur{animation:secousse-mauvaise .45s ease;}
+@keyframes secousse-bonne{0%,100%{transform:scale(1);}40%{transform:scale(1.12);}}
+@keyframes secousse-mauvaise{0%,100%{transform:translateX(0);}20%{transform:translateX(-7px);}40%{transform:translateX(7px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);}}
+
+/* ============ Écran de victoire ============ */
+.victoire-temps{font-family:'Cinzel',serif;font-size:3rem;font-weight:900;color:var(--vert-lueur);text-align:center;margin:6px 0;text-shadow:0 0 18px rgba(123,255,160,.4);}
+.badge-gagne{width:200px;height:200px;margin:14px auto;display:block;animation:apparition-badge .8s cubic-bezier(.2,1.4,.4,1);filter:drop-shadow(0 8px 30px rgba(0,0,0,.6));}
+@keyframes apparition-badge{0%{transform:scale(0) rotate(-30deg);opacity:0;}100%{transform:scale(1) rotate(0);opacity:1;}}
+.badge-titre{font-family:'Cinzel Decorative',cursive;font-weight:900;font-size:1.6rem;text-align:center;color:var(--or-vif);margin-bottom:4px;text-shadow:0 0 14px rgba(245,192,65,.5);}
+.nouveau-record{display:inline-block;background:var(--vert-succes);color:var(--nuit-profonde);font-family:'Cinzel',serif;font-weight:700;padding:5px 16px;border-radius:20px;margin:8px auto;font-size:.9rem;animation:clignote 1s ease infinite;}
+@keyframes clignote{50%{filter:brightness(1.3);}}
+
+/* ============ Classement ============ */
+.classement-table{width:100%;border-collapse:collapse;font-family:'Spectral',serif;}
+.classement-table th{font-family:'Cinzel',serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:#e3cfa0;padding:10px 8px;border-bottom:2px solid rgba(217,154,43,.5);text-align:left;}
+.classement-table td{padding:11px 8px;border-bottom:1px solid rgba(217,154,43,.2);}
+.classement-table tr.moi{background:rgba(245,192,65,.15);}
+.rang{font-family:'Cinzel',serif;font-weight:700;font-size:1.15rem;width:46px;}
+.rang.or{color:#ffd24a;}.rang.argent{color:#d8d8e0;}.rang.bronze{color:#cd8a4a;}
+.mini-badge{width:34px;height:34px;vertical-align:middle;}
+
+/* ============ Stats personnelles ============ */
+.stat-rangee{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid rgba(217,154,43,.2);font-size:1rem;}
+.stat-rangee .v{font-family:'Cinzel',serif;font-weight:700;color:var(--or-vif);}
+.graphe{display:flex;align-items:flex-end;gap:5px;height:120px;margin:16px 0 4px;padding:0 2px;}
+.graphe .barre{flex:1;background:linear-gradient(180deg,var(--or-vif),var(--or-profond));border-radius:4px 4px 0 0;min-height:4px;position:relative;transition:height .4s;}
+
+/* ============ Sélecteur de table (mode pratique) ============ */
+.choix-tables{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:420px;margin:6px 0 4px;}
+.choix-table-btn{
+  aspect-ratio:1/1;font-family:'Cinzel',serif;font-weight:700;font-size:1.6rem;
+  background:linear-gradient(180deg,var(--or-vif),var(--or-chaud));color:var(--nuit-profonde);
+  border:2px solid #fff0c8;border-radius:12px;cursor:pointer;box-shadow:0 4px 0 var(--or-profond);
+  transition:transform .1s;
+}
+.choix-table-btn:hover{filter:brightness(1.08);transform:translateY(-2px);}
+.choix-table-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--or-profond);}
+.choix-table-btn:focus-visible{outline:3px solid var(--vert-lueur);outline-offset:3px;}
+
+/* ============ Galerie des badges (paliers) ============ */
+.paliers{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px;width:100%;}
+.palier{text-align:center;opacity:.4;transition:opacity .3s;filter:grayscale(.8);}
+.palier.debloque{opacity:1;filter:none;}
+.palier img{width:90px;height:90px;display:block;margin:0 auto 6px;}
+.palier .seuil{font-family:'Cinzel',serif;font-size:.78rem;color:var(--or-vif);}
+.palier .nom{font-size:.74rem;color:#e3cfa0;font-style:italic;line-height:1.2;margin-top:2px;}
+
+/* ============ Divers ============ */
+.aide-clavier{text-align:center;font-size:.82rem;color:#bda878;font-style:italic;margin-top:14px;}
+.retour-bas{margin-top:24px;width:100%;max-width:560px;}
+.titre-section{text-align:center;margin:8px 0 4px;font-size:1.5rem;}
+
+/* Responsive */
+@media(max-width:560px){
+  .panneau{padding:20px 16px;}
+  .mode-icone{font-size:1.8rem;width:38px;}
+  .info-bulle{padding:6px 10px;}
+  .choix-tables{grid-template-columns:repeat(3,1fr);}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.05s!important;}
+  .braise{display:none;}
+}
+</style>
+</head>
+<body>
+<div id="fond"></div>
+<div id="braises"></div>
+
+<div class="scene">
+  <img class="logo" src="https://raw.githubusercontent.com/thejoyfulclassroom9/TempledesTables/main/Logo%20-%20Le%20Temple%20des%20Tables.png" alt="Le Temple des Tables">
+
+  <!-- ÉCRAN : CONNEXION -->
+  <section id="ecran-connexion" class="ecran actif">
+    <div class="panneau">
+      <p class="sous-titre">Entre dans le temple, jeune calculateur</p>
+      <label for="select-prenom">Choisis ton prénom</label>
+      <select id="select-prenom"><option value="">— Sélectionne —</option></select>
+      <label for="input-mdp">Ton mot de passe</label>
+      <input type="password" id="input-mdp" placeholder="••••••" autocomplete="off">
+      <button class="btn" id="btn-connexion">Entrer dans le temple</button>
+      <p class="msg-erreur" id="msg-connexion"></p>
+    </div>
+  </section>
+
+  <!-- ÉCRAN : MENU DES MODES -->
+  <section id="ecran-menu" class="ecran">
+    <p class="sous-titre" id="salutation">Que la mémoire te guide.</p>
+    <div class="modes">
+      <button class="mode-carte ultime" data-mode="ultime">
+        <span class="mode-icone">⚡</span>
+        <span>
+          <h3>Mode Ultime <span class="badge-classe">CLASSÉ</span></h3>
+          <p>50 bonnes réponses, le plus vite possible. Une erreur = une question de plus. Seul mode qui compte au classement.</p>
+        </span>
+      </button>
+      <button class="mode-carte" data-mode="libre">
+        <span class="mode-icone">🏛️</span>
+        <span>
+          <h3>Entraînement libre</h3>
+          <p>Pratique sans chrono ni pression. Les questions piochent dans toutes les tables.</p>
+        </span>
+      </button>
+      <button class="mode-carte" data-mode="pratique">
+        <span class="mode-icone">📜</span>
+        <span>
+          <h3>Pratique d'une table</h3>
+          <p>Choisis une table précise (2 à 9) et maîtrise-la une bonne fois pour toutes.</p>
+        </span>
+      </button>
+    </div>
+    <div class="btn-rangee" style="margin-top:18px;">
+      <button class="btn secondaire" id="btn-voir-classement">🏆 Classement</button>
+      <button class="btn secondaire" id="btn-voir-stats">📊 Mes statistiques</button>
+    </div>
+    <div class="btn-rangee" style="margin-top:0;">
+      <button class="btn secondaire" id="btn-voir-paliers">🏅 Mes badges</button>
+      <button class="btn secondaire" id="btn-deconnexion">🚪 Quitter</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN : CHOIX DE TABLE (mode pratique) -->
+  <section id="ecran-choix-table" class="ecran">
+    <div class="panneau" style="max-width:480px;">
+      <h2 class="titre-section">Quelle table veux-tu maîtriser?</h2>
+      <div class="choix-tables" id="choix-tables"></div>
+      <button class="btn secondaire" data-retour="menu" style="margin-top:20px;">← Retour</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN : JEU -->
+  <section id="ecran-jeu" class="ecran">
+    <div class="barre-haut">
+      <div class="info-bulle" id="chrono"><span class="gros" id="chrono-val">0.0</span><span class="label">secondes</span></div>
+      <div class="info-bulle" id="progres"><span class="gros" id="progres-val">0/50</span><span class="label" id="progres-label">réussies</span></div>
+      <button class="info-bulle" id="btn-abandon" style="cursor:pointer;border-color:rgba(232,57,47,.5);">✕<span class="label">quitter</span></button>
+    </div>
+
+    <div class="panneau-question">
+      <span class="question-texte" id="question">2 × 2</span>
+      <span id="combo"></span>
+    </div>
+
+    <div class="grille" id="grille"></div>
+    <p class="aide-clavier">Astuce : tape la réponse au clavier puis Entrée ↵</p>
+  </section>
+
+  <!-- ÉCRAN : VICTOIRE -->
+  <section id="ecran-victoire" class="ecran">
+    <div class="panneau" style="text-align:center;">
+      <h2 class="titre-section" id="victoire-titre">Temple conquis !</h2>
+      <div class="victoire-temps" id="victoire-temps">0.0 s</div>
+      <div id="victoire-record"></div>
+      <img class="badge-gagne" id="victoire-badge" src="" alt="Badge obtenu">
+      <div class="badge-titre" id="victoire-badge-titre"></div>
+      <p class="sous-titre" id="victoire-detail" style="margin-top:8px;"></p>
+      <button class="btn" id="btn-rejouer">⚡ Rejouer</button>
+      <button class="btn secondaire" data-retour="menu">🏛️ Menu principal</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN : FIN PRATIQUE (sans chrono) -->
+  <section id="ecran-fin-pratique" class="ecran">
+    <div class="panneau" style="text-align:center;">
+      <h2 class="titre-section">Belle pratique !</h2>
+      <p class="sous-titre" id="fin-pratique-detail"></p>
+      <button class="btn" id="btn-rejouer-pratique">🔁 Encore</button>
+      <button class="btn secondaire" data-retour="menu">🏛️ Menu principal</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN : CLASSEMENT -->
+  <section id="ecran-classement" class="ecran">
+    <div class="panneau">
+      <h2 class="titre-section">🏆 Les Légendes du Temple</h2>
+      <p class="sous-titre" style="margin-bottom:14px;">Meilleurs temps au Mode Ultime</p>
+      <div id="classement-contenu"><p style="text-align:center;opacity:.7;">Chargement…</p></div>
+      <button class="btn secondaire retour-bas" data-retour="menu">← Retour</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN : STATS -->
+  <section id="ecran-stats" class="ecran">
+    <div class="panneau">
+      <h2 class="titre-section">📊 Mes statistiques</h2>
+      <div id="stats-contenu"></div>
+      <button class="btn secondaire retour-bas" data-retour="menu">← Retour</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN : PALIERS / BADGES -->
+  <section id="ecran-paliers" class="ecran">
+    <div class="panneau" style="max-width:680px;">
+      <h2 class="titre-section">🏅 Les paliers du Temple</h2>
+      <p class="sous-titre" style="margin-bottom:18px;">Chaque tranche de temps débloque un nouveau rang. Iras-tu jusqu'au rang Mythique?</p>
+      <div class="paliers" id="paliers"></div>
+      <button class="btn secondaire retour-bas" data-retour="menu">← Retour</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ============================================================
+   LE TEMPLE DES TABLES — Logique de jeu
+   ============================================================ */
+
+// ---- Configuration GitHub ----
+const GH = "https://raw.githubusercontent.com/thejoyfulclassroom9/TempledesTables/main/";
+
+// ---- URL Apps Script (à remplir après déploiement) ----
+const API_URL = ""; // ← colle ici l'URL /exec de ton Apps Script
+
+// ---- Les 31 réponses possibles (grille 5x7) ----
+const REPONSES = [4,6,8,9,10,12,14, 15,16,18,20,21,24,25, 27,28,30,32,35,36,40, 42,45,48,49,54,56,63, 64,72,81];
+
+// ---- Toutes les multiplications de 2x2 à 9x9 ----
+function genererToutesMultiplications(){
+  const liste=[];
+  for(let a=2;a<=9;a++) for(let b=2;b<=9;b++) liste.push({a,b,r:a*b});
+  return liste;
+}
+const TOUTES = genererToutesMultiplications();
+
+// ---- Paliers de badges (Mode Ultime) ----
+// seuilMax = temps en secondes en-dessous duquel le badge est obtenu
+const PALIERS = [
+  {seuil:Infinity, max:Infinity, nom:"Apprenti Calculateur",   img:"Apprenti Calculateur (B1).png", label:"5 min et +"},
+  {seuil:300, max:300, nom:"Calculateur Confirmé",  img:"Calculateur Confirmé (B2).png", label:"sous 5:00"},
+  {seuil:270, max:270, nom:"Maître des Tables",      img:"Maître des Tables.png",        label:"sous 4:30"},
+  {seuil:240, max:240, nom:"Virtuose du Calcul",     img:"Virtuose du Calcul.png",       label:"sous 4:00"},
+  {seuil:210, max:210, nom:"Flash Mental",           img:"Flash Mental.png",             label:"sous 3:30"},
+  {seuil:180, max:180, nom:"Légende Arithmétique",   img:"Légende Arithmétique.png",     label:"sous 3:00"},
+  {seuil:150, max:150, nom:"Champion Absolu",        img:"Champion Absolu.png",          label:"sous 2:30"},
+  {seuil:120, max:120, nom:"Seigneur du Calcul",     img:"Seigneur du Calcul.png",       label:"sous 2:00"},
+  {seuil:90,  max:90,  nom:"Dieu des Tables",        img:"Dieu des Tables.png",          label:"sous 1:30"},
+  {seuil:60,  max:60,  nom:"MYTHIQUE",               img:"Mythique.png",                 label:"sous 1:00"},
+];
+// Renvoie l'index du palier le plus élevé atteint pour un temps donné
+function paliersPourTemps(sec){
+  let idx=0;
+  for(let i=PALIERS.length-1;i>=1;i--){ if(sec < PALIERS[i].max){ idx=i; break; } }
+  return idx;
+}
+
+// ---- État global ----
+let etat = {
+  prenom:null,
+  mode:null,            // 'ultime' | 'libre' | 'pratique'
+  tablePratique:null,   // 2..9 si mode pratique
+  question:null,        // {a,b,r}
+  objectif:50,          // bonnes réponses requises (ultime)
+  reussies:0,
+  erreurs:0,
+  combo:0,
+  comboMax:0,
+  debut:0,
+  chronoTimer:null,
+  fileQuestions:[],     // questions pré-générées pour le mode ultime
+  bloque:false,
+};
+
+// ---- Données locales (stats + cache) ----
+function chargerLocal(){ try{ return JSON.parse(localStorage.getItem("tdt_data")||"{}"); }catch(e){ return {}; } }
+function sauverLocal(d){ localStorage.setItem("tdt_data", JSON.stringify(d)); }
+
+// ============================================================
+//  NAVIGATION ENTRE ÉCRANS
+// ============================================================
+function montrerEcran(id){
+  document.querySelectorAll(".ecran").forEach(e=>e.classList.remove("actif"));
+  document.getElementById(id).classList.add("actif");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// ============================================================
+//  CONNEXION  (liste démo — sera remplacée par Apps Script)
+// ============================================================
+// Élèves fictifs de démonstration. Mot de passe identique au prénom en minuscules pour les tests.
+const ELEVES_DEMO = ["Aïcha","Benjamin","Chloé","Dylan","Émile","Florence","Gabriel","Hugo","Inès","Jade","Killian","Léa","Mathis","Noémie","Olivier","Rosalie"];
+
+function initConnexion(){
+  const sel=document.getElementById("select-prenom");
+  ELEVES_DEMO.forEach(p=>{ const o=document.createElement("option"); o.value=p; o.textContent=p; sel.appendChild(o); });
+}
+
+async function hash(txt){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+async function tenterConnexion(){
+  const prenom=document.getElementById("select-prenom").value;
+  const mdp=document.getElementById("input-mdp").value;
+  const msg=document.getElementById("msg-connexion");
+  msg.textContent="";
+  if(!prenom){ msg.textContent="Choisis d'abord ton prénom."; return; }
+  if(!mdp){ msg.textContent="Entre ton mot de passe."; return; }
+
+  // --- MODE DÉMO (sans Apps Script) : mot de passe = prénom en minuscules, sans accent ---
+  if(!API_URL){
+    const attendu = prenom.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    const saisi = mdp.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    if(saisi===attendu){ connexionReussie(prenom); }
+    else{ msg.textContent="Mot de passe incorrect. (Démo : ton prénom en minuscules)"; }
+    return;
+  }
+
+  // --- MODE PRODUCTION (avec Apps Script) ---
+  try{
+    const h=await hash(mdp);
+    const rep=await fetch(API_URL+"?action=login&prenom="+encodeURIComponent(prenom)+"&hash="+h);
+    const data=await rep.json();
+    if(data.ok){ connexionReussie(prenom); }
+    else{ msg.textContent="Mot de passe incorrect."; }
+  }catch(e){ msg.textContent="Erreur de connexion au temple. Réessaie."; }
+}
+
+function connexionReussie(prenom){
+  etat.prenom=prenom;
+  document.getElementById("salutation").textContent=`Bienvenue, ${prenom}. Que la mémoire te guide.`;
+  document.getElementById("input-mdp").value="";
+  montrerEcran("ecran-menu");
+}
+
+// ============================================================
+//  GÉNÉRATION DES QUESTIONS
+// ============================================================
+// Mode ultime : 50 questions garantissant que les 31 réponses sortent au moins 1 fois
+function genererFileUltime(){
+  const file=[];
+  // 1) une question pour chaque réponse cible (31)
+  REPONSES.forEach(r=>{
+    const possibles=TOUTES.filter(m=>m.r===r);
+    file.push(possibles[Math.floor(Math.random()*possibles.length)]);
+  });
+  // 2) compléter jusqu'à 50 avec des questions aléatoires
+  while(file.length<50){
+    file.push(TOUTES[Math.floor(Math.random()*TOUTES.length)]);
+  }
+  // 3) mélanger
+  for(let i=file.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [file[i],file[j]]=[file[j],file[i]]; }
+  return file;
+}
+
+function prochaineQuestion(){
+  if(etat.mode==="ultime"){
+    // pioche dans la file ; si épuisée (à cause des erreurs +1), on régénère à la volée
+    if(etat.fileQuestions.length===0){ etat.fileQuestions.push(TOUTES[Math.floor(Math.random()*TOUTES.length)]); }
+    etat.question=etat.fileQuestions.shift();
+  }else if(etat.mode==="pratique"){
+    const t=etat.tablePratique;
+    const b=2+Math.floor(Math.random()*8); // 2..9
+    etat.question={a:t,b,r:t*b};
+  }else{ // libre
+    etat.question=TOUTES[Math.floor(Math.random()*TOUTES.length)];
+  }
+  afficherQuestion();
+}
+
+function afficherQuestion(){
+  document.getElementById("question").textContent=`${etat.question.a} × ${etat.question.b}`;
+}
+
+// ============================================================
+//  GRILLE DE RÉPONSES
+// ============================================================
+function construireGrille(){
+  const g=document.getElementById("grille");
+  g.innerHTML="";
+  // 35 cases : 31 réponses + 4 vides
+  const cases=[...REPONSES];
+  for(const val of cases){
+    const t=document.createElement("button");
+    t.className="tuile";
+    t.dataset.val=val;
+    t.innerHTML=`<span class="fond-tuile"></span><span class="num">${val}</span>`;
+    t.addEventListener("click",()=>repondre(val,t));
+    g.appendChild(t);
+  }
+  // 4 cases vides pour compléter la rangée
+  for(let i=0;i<4;i++){ const t=document.createElement("div"); t.className="tuile vide"; g.appendChild(t); }
+}
+
+function repondre(val,tuile){
+  if(etat.bloque) return;
+  const correct = (val===etat.question.r);
+  if(correct){
+    etat.bloque=true;
+    tuile.classList.add("correct");
+    etat.reussies++;
+    etat.combo++;
+    etat.comboMax=Math.max(etat.comboMax,etat.combo);
+    majCombo();
+    majProgres();
+    setTimeout(()=>{
+      tuile.classList.remove("correct");
+      etat.bloque=false;
+      if(etat.mode==="ultime" && etat.reussies>=etat.objectif){ terminerUltime(); }
+      else{ prochaineQuestion(); }
+    },420);
+  }else{
+    tuile.classList.add("erreur");
+    etat.erreurs++;
+    etat.combo=0;
+    majCombo();
+    if(etat.mode==="ultime"){ etat.objectif++; majProgres(); } // une erreur = une question de plus
+    setTimeout(()=>tuile.classList.remove("erreur"),460);
+  }
+}
+
+function majProgres(){
+  if(etat.mode==="ultime"){
+    document.getElementById("progres-val").textContent=`${etat.reussies}/${etat.objectif}`;
+  }else{
+    document.getElementById("progres-val").textContent=etat.reussies;
+  }
+}
+
+function majCombo(){
+  const c=document.getElementById("combo");
+  if(etat.combo>=3){
+    c.textContent=`×${etat.combo}`;
+    c.classList.add("montre","pulse");
+    setTimeout(()=>c.classList.remove("pulse"),350);
+  }else{
+    c.classList.remove("montre");
+  }
+}
+
+// ============================================================
+//  CHRONO
+// ============================================================
+function demarrerChrono(){
+  etat.debut=performance.now();
+  etat.chronoTimer=setInterval(()=>{
+    const sec=(performance.now()-etat.debut)/1000;
+    document.getElementById("chrono-val").textContent=sec.toFixed(1);
+  },80);
+}
+function arreterChrono(){ clearInterval(etat.chronoTimer); return (performance.now()-etat.debut)/1000; }
+
+// ============================================================
+//  DÉMARRAGE D'UNE PARTIE
+// ============================================================
+function lancerPartie(mode){
+  etat.mode=mode;
+  etat.reussies=0; etat.erreurs=0; etat.combo=0; etat.comboMax=0; etat.bloque=false;
+  etat.objectif=50;
+  document.getElementById("combo").classList.remove("montre");
+
+  const chronoBox=document.getElementById("chrono");
+  const progresLabel=document.getElementById("progres-label");
+
+  construireGrille();
+
+  if(mode==="ultime"){
+    etat.fileQuestions=genererFileUltime();
+    chronoBox.style.display="";
+    progresLabel.textContent="réussies";
+    montrerEcran("ecran-jeu");
+    prochaineQuestion();
+    majProgres();
+    document.getElementById("chrono-val").textContent="0.0";
+    demarrerChrono();
+  }else if(mode==="pratique"){
+    chronoBox.style.display="none";
+    progresLabel.textContent="réussies";
+    montrerEcran("ecran-jeu");
+    prochaineQuestion();
+    majProgres();
+  }else{ // libre
+    chronoBox.style.display="none";
+    progresLabel.textContent="réussies";
+    montrerEcran("ecran-jeu");
+    prochaineQuestion();
+    majProgres();
+  }
+}
+
+// ============================================================
+//  FIN DU MODE ULTIME
+// ============================================================
+async function terminerUltime(){
+  const temps=arreterChrono();
+  const idxPalier=paliersPourTemps(temps);
+  const palier=PALIERS[idxPalier];
+
+  // Sauvegarde stats locales
+  const d=chargerLocal();
+  d[etat.prenom]=d[etat.prenom]||{parties:[],meilleur:null};
+  const ancienMeilleur=d[etat.prenom].meilleur;
+  const record = (ancienMeilleur===null || temps<ancienMeilleur);
+  d[etat.prenom].parties.push({t:temps,e:etat.erreurs,date:Date.now()});
+  if(record) d[etat.prenom].meilleur=temps;
+  sauverLocal(d);
+
+  // Envoi au classement (si Apps Script configuré)
+  if(API_URL){
+    try{
+      await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain"},
+        body:JSON.stringify({action:"score",prenom:etat.prenom,temps:temps,erreurs:etat.erreurs})});
+    }catch(e){ /* silencieux : on garde quand même le score local */ }
+  }
+
+  // Affichage victoire
+  document.getElementById("victoire-temps").textContent=formatTemps(temps);
+  document.getElementById("victoire-record").innerHTML = record ? `<span class="nouveau-record">⭐ Nouveau record personnel !</span>` : (ancienMeilleur!==null?`<p class="sous-titre">Ton record : ${formatTemps(ancienMeilleur)}</p>`:"");
+  document.getElementById("victoire-badge").src=GH+encodeURIComponent(palier.img);
+  document.getElementById("victoire-badge-titre").textContent=palier.nom;
+  const detailErr = etat.erreurs===0 ? "Sans aucune erreur — parfait !" : `${etat.erreurs} erreur${etat.erreurs>1?"s":""} · meilleur combo ×${etat.comboMax}`;
+  document.getElementById("victoire-detail").textContent=detailErr;
+  montrerEcran("ecran-victoire");
+}
+
+function formatTemps(sec){
+  if(sec<60) return sec.toFixed(1)+" s";
+  const m=Math.floor(sec/60); const s=(sec-m*60);
+  return `${m}:${s.toFixed(1).padStart(4,"0")}`;
+}
+
+// ============================================================
+//  FIN MODES LIBRE / PRATIQUE  (via bouton quitter)
+// ============================================================
+function terminerLibre(){
+  const detail = etat.mode==="pratique"
+    ? `Table de ${etat.tablePratique} : ${etat.reussies} bonne${etat.reussies>1?"s":""} réponse${etat.reussies>1?"s":""}, ${etat.erreurs} erreur${etat.erreurs>1?"s":""}.`
+    : `${etat.reussies} bonne${etat.reussies>1?"s":""} réponse${etat.reussies>1?"s":""}, ${etat.erreurs} erreur${etat.erreurs>1?"s":""}.`;
+  document.getElementById("fin-pratique-detail").textContent=detail;
+  montrerEcran("ecran-fin-pratique");
+}
+
+// ============================================================
+//  CLASSEMENT
+// ============================================================
+async function afficherClassement(){
+  montrerEcran("ecran-classement");
+  const box=document.getElementById("classement-contenu");
+  let lignes=[];
+
+  if(API_URL){
+    try{
+      const rep=await fetch(API_URL+"?action=classement");
+      lignes=await rep.json();
+    }catch(e){ box.innerHTML=`<p style="text-align:center;color:var(--rouge-lueur);">Impossible de charger le classement.</p>`; return; }
+  }else{
+    // Fallback : classement local à partir des meilleurs temps stockés
+    const d=chargerLocal();
+    lignes=Object.entries(d).filter(([n,v])=>v.meilleur!=null).map(([n,v])=>({prenom:n,temps:v.meilleur})).sort((a,b)=>a.temps-b.temps);
+  }
+
+  if(lignes.length===0){ box.innerHTML=`<p style="text-align:center;opacity:.7;">Aucun temps enregistré pour l'instant. Sois le premier !</p>`; return; }
+
+  let html=`<table class="classement-table"><thead><tr><th>Rang</th><th>Élève</th><th>Badge</th><th>Temps</th></tr></thead><tbody>`;
+  lignes.slice(0,20).forEach((l,i)=>{
+    const cls = i===0?"or":i===1?"argent":i===2?"bronze":"";
+    const medaille = i===0?"①":i===1?"②":i===2?"③":(i+1);
+    const palier=PALIERS[paliersPourTemps(l.temps)];
+    const moi = l.prenom===etat.prenom ? "moi" : "";
+    html+=`<tr class="${moi}"><td class="rang ${cls}">${medaille}</td><td>${l.prenom}</td><td><img class="mini-badge" src="${GH+encodeURIComponent(palier.img)}" alt="${palier.nom}"></td><td>${formatTemps(l.temps)}</td></tr>`;
+  });
+  html+=`</tbody></table>`;
+  box.innerHTML=html;
+}
+
+// ============================================================
+//  STATISTIQUES PERSONNELLES
+// ============================================================
+function afficherStats(){
+  montrerEcran("ecran-stats");
+  const box=document.getElementById("stats-contenu");
+  const d=chargerLocal();
+  const mes=d[etat.prenom];
+  if(!mes||!mes.parties||mes.parties.length===0){
+    box.innerHTML=`<p style="text-align:center;opacity:.7;">Tu n'as pas encore terminé de Mode Ultime. Lance-toi !</p>`; return;
+  }
+  const parties=mes.parties;
+  const nb=parties.length;
+  const meilleur=mes.meilleur;
+  const moyenne=parties.reduce((s,p)=>s+p.t,0)/nb;
+  const dernieres=parties.slice(-10);
+  const maxT=Math.max(...dernieres.map(p=>p.t));
+
+  let html=`
+    <div class="stat-rangee"><span>Parties terminées</span><span class="v">${nb}</span></div>
+    <div class="stat-rangee"><span>Meilleur temps</span><span class="v">${formatTemps(meilleur)}</span></div>
+    <div class="stat-rangee"><span>Temps moyen</span><span class="v">${formatTemps(moyenne)}</span></div>
+    <div class="stat-rangee"><span>Rang actuel</span><span class="v">${PALIERS[paliersPourTemps(meilleur)].nom}</span></div>
+    <h3 style="margin:22px 0 0;font-size:1rem;">Tes 10 dernières parties</h3>
+    <div class="graphe">`;
+  dernieres.forEach(p=>{ const h=Math.max(6,(p.t/maxT)*100); html+=`<div class="barre" style="height:${h}%" title="${formatTemps(p.t)}"></div>`; });
+  html+=`</div><p style="text-align:center;font-size:.8rem;opacity:.7;">(barres plus courtes = plus rapide)</p>`;
+  box.innerHTML=html;
+}
+
+// ============================================================
+//  GALERIE DES PALIERS
+// ============================================================
+function afficherPaliers(){
+  montrerEcran("ecran-paliers");
+  const box=document.getElementById("paliers");
+  const d=chargerLocal();
+  const meilleur = d[etat.prenom]?.meilleur ?? null;
+  const idxAtteint = meilleur!==null ? paliersPourTemps(meilleur) : -1;
+  box.innerHTML="";
+  PALIERS.forEach((p,i)=>{
+    const debloque = i<=idxAtteint;
+    const div=document.createElement("div");
+    div.className="palier"+(debloque?" debloque":"");
+    div.innerHTML=`<img src="${GH+encodeURIComponent(p.img)}" alt="${p.nom}" loading="lazy"><div class="seuil">${p.label}</div><div class="nom">${p.nom}</div>`;
+    box.appendChild(div);
+  });
+}
+
+// ============================================================
+//  SÉLECTEUR DE TABLE (mode pratique)
+// ============================================================
+function initChoixTable(){
+  const box=document.getElementById("choix-tables");
+  for(let t=2;t<=9;t++){
+    const b=document.createElement("button");
+    b.className="choix-table-btn"; b.textContent=t;
+    b.addEventListener("click",()=>{ etat.tablePratique=t; lancerPartie("pratique"); });
+    box.appendChild(b);
+  }
+}
+
+// ============================================================
+//  CLAVIER
+// ============================================================
+let saisieClavier="";
+function gererClavier(e){
+  if(!document.getElementById("ecran-jeu").classList.contains("actif")) return;
+  if(etat.bloque) return;
+  if(e.key>="0"&&e.key<="9"){ saisieClavier+=e.key; if(saisieClavier.length>2) saisieClavier=saisieClavier.slice(-2); }
+  else if(e.key==="Enter"&&saisieClavier){
+    const val=parseInt(saisieClavier,10);
+    const tuile=[...document.querySelectorAll(".tuile")].find(t=>parseInt(t.dataset.val,10)===val);
+    if(tuile) repondre(val,tuile);
+    saisieClavier="";
+  }
+  else if(e.key==="Backspace"){ saisieClavier=saisieClavier.slice(0,-1); }
+}
+
+// ============================================================
+//  ABANDON
+// ============================================================
+function abandonner(){
+  if(etat.mode==="ultime"){
+    arreterChrono();
+    montrerEcran("ecran-menu");
+  }else{
+    terminerLibre();
+  }
+}
+
+// ============================================================
+//  BRAISES (ambiance)
+// ============================================================
+function initBraises(){
+  const c=document.getElementById("braises");
+  for(let i=0;i<18;i++){
+    const b=document.createElement("div"); b.className="braise";
+    b.style.left=Math.random()*100+"%";
+    b.style.animationDuration=(6+Math.random()*8)+"s";
+    b.style.animationDelay=(Math.random()*8)+"s";
+    b.style.setProperty("--derive",(Math.random()*80-40)+"px");
+    const taille=2+Math.random()*4; b.style.width=taille+"px"; b.style.height=taille+"px";
+    c.appendChild(b);
+  }
+}
+
+// ============================================================
+//  ÉVÉNEMENTS
+// ============================================================
+document.getElementById("btn-connexion").addEventListener("click",tenterConnexion);
+document.getElementById("input-mdp").addEventListener("keydown",e=>{ if(e.key==="Enter") tenterConnexion(); });
+document.getElementById("btn-deconnexion").addEventListener("click",()=>{ etat.prenom=null; montrerEcran("ecran-connexion"); });
+
+document.querySelectorAll(".mode-carte").forEach(c=>{
+  c.addEventListener("click",()=>{
+    const m=c.dataset.mode;
+    if(m==="pratique"){ montrerEcran("ecran-choix-table"); }
+    else{ lancerPartie(m); }
+  });
+});
+
+document.getElementById("btn-voir-classement").addEventListener("click",afficherClassement);
+document.getElementById("btn-voir-stats").addEventListener("click",afficherStats);
+document.getElementById("btn-voir-paliers").addEventListener("click",afficherPaliers);
+document.getElementById("btn-abandon").addEventListener("click",abandonner);
+document.getElementById("btn-rejouer").addEventListener("click",()=>lancerPartie("ultime"));
+document.getElementById("btn-rejouer-pratique").addEventListener("click",()=>{ if(etat.mode==="pratique") lancerPartie("pratique"); else lancerPartie("libre"); });
+document.querySelectorAll("[data-retour='menu']").forEach(b=>b.addEventListener("click",()=>montrerEcran("ecran-menu")));
+document.addEventListener("keydown",gererClavier);
+
+// ---- Initialisation ----
+initConnexion();
+initChoixTable();
+initBraises();
+</script>
+</body>
+</html>
